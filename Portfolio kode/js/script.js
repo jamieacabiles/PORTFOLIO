@@ -31,22 +31,62 @@ if (slider) {
   let activeProject = 1;
 
   function showProject(index) {
+    const oldProject = activeProject;
+    const oldPositions = projects.map(project => project.getBoundingClientRect());
+
     activeProject = (index + projects.length) % projects.length;
     const previous = (activeProject + projects.length - 1) % projects.length;
+
     projects.forEach(function (project, i) {
+      project.getAnimations().forEach(animation => animation.cancel());
       project.classList.toggle("active", i === activeProject);
+      project.classList.toggle("previous", i === previous);
+      project.classList.toggle("next", i !== previous && i !== activeProject);
+      project.classList.toggle("off-right", i - activeProject === 2);
+      project.classList.toggle("off-left", i - activeProject === -2);
       project.querySelector("a").tabIndex = i === activeProject ? 0 : -1;
-      project.style.order = i === previous ? 0 : i === activeProject ? 2 : 4;
     });
+
     dots.forEach(function (dot, i) {
       dot.classList.toggle("active", i === activeProject);
       if (i === activeProject) dot.setAttribute("aria-current", "true");
       else dot.removeAttribute("aria-current");
     });
+
     description.textContent = projects[activeProject].dataset.description;
+
+    if (oldProject === activeProject || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Tilnærm Figmas Gentle-fjeder med et lille oversving.
+    const timing = {
+      duration: 1022,
+      easing: "linear(0, .1 5%, .32 10%, .55 15%, .74 20%, .88 25%, .97 30%, 1.03 38%, 1.04 43%, 1.02 55%, 1 70%, 1)"
+    };
+
+    projects.forEach(function (project, i) {
+      const from = oldPositions[i];
+      const to = project.getBoundingClientRect();
+      const distance = from.left + from.width / 2 - to.left - to.width / 2;
+      const scale = `scale(${from.width / to.width}, ${from.height / to.height})`;
+
+      // Ved skift mellem første og sidste ligger desktopkortene på den modsatte side.
+      const wrap = Math.abs(activeProject - oldProject) === projects.length - 1;
+      const reverse = wrap && window.matchMedia("(min-width: 701px)").matches;
+      const start = reverse && i === activeProject ? -distance : distance;
+      const end = reverse && i === oldProject ? 2 * distance : 0;
+
+      // Det tredje kort må ikke krydse midten, når rækken starter forfra.
+      if (i !== oldProject && i !== activeProject && Math.abs(distance) > slider.clientWidth / 2) {
+        project.animate([{ opacity: 0 }, { opacity: 1 }], timing);
+        return;
+      }
+
+      project.animate([
+        { transform: `translateX(${start}px) ${scale}` },
+        { transform: `translateX(${end}px)` }
+      ], timing);
+    });
   }
-  slider.querySelector(".slide-prev").style.order = 1;
-  slider.querySelector(".slide-next").style.order = 3;
   slider.querySelector(".slide-prev").addEventListener("click", function () {
     showProject(activeProject - 1);
   });
@@ -80,8 +120,7 @@ educationButtons.forEach(function (button) {
   });
 });
 
-// Videovælgeren viser den valgte enhed. Originale video-stillbilleder
-// kan erstattes med lokale HTML5-videoer, når videofilerne er tilgængelige.
+// Videovælgeren viser den valgte enhed.
 document.querySelectorAll(".device-viewer").forEach(function (viewer) {
   const buttons = viewer.querySelectorAll("[data-device]");
   const panels = viewer.querySelectorAll("[data-device-panel]");
@@ -100,6 +139,42 @@ document.querySelectorAll(".device-viewer").forEach(function (viewer) {
   });
   if (window.innerWidth <= 700) showDevice("mobile");
 });
+
+// Afspil kun synlige videoer. Behold browserens knapper, hvis automatisk start blokeres.
+if ("IntersectionObserver" in window) {
+  function playVideo(video) {
+    video.play().catch(function (error) {
+      if (error.name === "AbortError") return;
+      video.controls = true;
+      video.parentElement.querySelector(".video-toggle").hidden = true;
+      observer.unobserve(video);
+    });
+  }
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      const video = entry.target;
+      if (entry.isIntersecting && !video.userPaused) playVideo(video);
+      else video.pause();
+    });
+  });
+
+  document.querySelectorAll("video.screen").forEach(function (video) {
+    // En gennemsigtig knap gør hele skærmen klikbar uden at dække optagelsen.
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "screen video-toggle";
+    button.setAttribute("aria-label", "Start eller sæt video på pause – " + video.getAttribute("aria-label"));
+    video.after(button);
+    video.controls = false;
+    button.addEventListener("click", function () {
+      video.userPaused = !video.paused;
+      if (video.paused) playVideo(video);
+      else video.pause();
+    });
+    observer.observe(video);
+  });
+}
 
 // Formularen er kun visuel og sender ikke beskeder.
 const contactForm = document.querySelector(".contact-form");
