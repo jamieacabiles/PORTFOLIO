@@ -42,7 +42,7 @@ figure { margin: 0; }
 .hero { min-height: 880px; background: #080808 url("../assets/images/hero-background-render.png") center/cover no-repeat; color: var(--dirty); position: relative; display: grid; grid-template-columns: 60% 40%; padding: 100px max(var(--margin),calc((100% - 1280px)/2)); align-items: center; overflow: hidden; }
 .hero-portrait { grid-column: 2; grid-row: 1; width: 100%; max-width: 510px; aspect-ratio: 510/639; object-fit: cover; border: 2px solid #cbbfc0; border-radius: 25px; justify-self: end; }
 .hero-content { grid-column: 1; grid-row: 1; z-index: auto; position: relative; align-self: stretch; display: grid; align-content: end; padding-bottom: 24px; }
-.hero-name { margin-bottom: 120px; white-space: nowrap; font-family: "Playfair Display",serif; font-weight: 400; font-size: clamp(56px,9vw,140px); line-height: 1; }
+.hero-name { margin-bottom: 120px; white-space: nowrap; font-family: "Playfair Display",serif; font-weight: 400; font-size: clamp(56px,10.4vw,150px); letter-spacing: .03em; line-height: 1; }
 .hero-signature { width: min(1000px,70vw); max-width: none; margin-top: -20px; }
 .hero-description { font-size: 30px; }
 .hero-description h2 { font-family: "DM Sans",sans-serif; font-size: 48px; font-weight: 400; }
@@ -59,8 +59,6 @@ figure { margin: 0; }
 .project-card:not(.active) .button { display: none; }
 /* På desktop ligger det yderste kort uden for skærmen ved første og sidste projekt. */
 @media (min-width: 701px) {
-  .project-card h3 { font-size: min(40px, calc(4vw - 13px)); }
-  .project-card.active h3 { font-size: min(48px, calc(5vw - 10px)); }
   .project-slider > * { grid-row: 1; }
   .project-card.previous { grid-column: 1; }
   .slide-prev { grid-column: 2; }
@@ -111,7 +109,7 @@ figure { margin: 0; }
 .contact { padding: 90px 0 130px; }
 .contact .container { border-top: 2px solid var(--bordeaux); padding-top: 40px; }
 .contact-intro { max-width: 690px; margin: 0 auto 100px; }
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: start; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: start; }
 .contact-grid h3 { font-family: "DM Sans", sans-serif; font-weight: 500; margin: 0 0 25px; }
 .contact-details { max-width: 500px; }
 .contact-details p { display: grid; grid-template-columns: 70px 1fr; gap: 30px; align-items: center; padding: 25px 0; margin: 0; border-bottom: 1px solid #000; }
@@ -148,7 +146,6 @@ figure { margin: 0; }
 .education-buttons button { text-align: left; border: 0; padding: 8px 15px; border-radius: 10px; background: transparent; font-size: 16px; }
 .education-buttons button.active { background: var(--bordeaux); color: var(--dirty); }
 .education-item h3 { font-size: 36px; margin: 0; }
-.education-item p { font-size: 18px; }
 .process { border-top: 2px solid var(--bordeaux); padding: 80px 0; text-align: center; }
 .process-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin: 48px 0 60px; }
 .process-grid li { border: 1px solid var(--bordeaux); padding: 95px 35px 60px; min-height: 608px; }
@@ -214,13 +211,12 @@ figure { margin: 0; }
   :root { --margin: 40px; }
   h1,h2 { font-size: 55px; }
   .hero { min-height: 720px; }
-  .home-about .container,.case-section .container,.case-section.reverse .container { gap: 35px; }
-  .contact-grid { gap: 35px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-section .container,.case-section.reverse .container { gap: 35px; }
+  .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-details, .education-item { overflow-wrap: anywhere; }
-  .home-about .container { grid-template-columns: 1.2fr minmax(0, 1fr); }
   .contact-form { padding-inline: 35px; }
   .device-viewer { grid-template-columns: 100px 1fr; }
-  .process-grid li { padding: 40px 20px; min-height: 0; }
+  .process-grid li { padding: 40px min(2.3vw, 20px); min-height: 0; }
 }
 /* Placering af profilens tekst under overskriften, med foto i højre kolonne */
 @media(min-width:701px) {
@@ -243,7 +239,6 @@ figure { margin: 0; }
 /* Figma-eksporterede billedudsnit med den originale beskæring */
 
 .hero-signature { mix-blend-mode: screen; }
-.hero-name { font-size: clamp(56px,10.4vw,150px); letter-spacing: .03em; }
 .hero-portrait { object-fit: fill; border: 0; }
 .hero-description .button { position: relative; padding-inline: 8px 55px; }
 .contact-intro { max-width: 100%; }
@@ -301,7 +296,6 @@ figure { margin: 0; }
 .programs { width: 100%; }
 .programs h2 { padding-inline: 16px; }
 .programs, .contact .container, .process { border-color: var(--bordeaux); }
-.logo-track img { object-fit: contain; }
 .site-footer { text-align: center; }
 .footer-nav a { display: grid; align-items: center; min-height: 44px; }
 .footer-contact { text-align: left; }
@@ -328,9 +322,8 @@ figure { margin: 0; }
   .main-nav a { text-align: center; padding: 5px clamp(4px,2.1vw,30px); border-radius: 18px; }
   .site-footer { grid-template-columns: 3fr 1fr; gap: 0; }
   .footer-nav { display: flex; justify-content: space-between; padding-inline: 3%; }
-  .footer-contact { font-size: 15px; }
+  .footer-contact { display: grid; gap: 22px; font-size: 15px; }
   .footer-contact p { margin: 0; }
-  .footer-contact { display: grid; gap: 22px; }
   .hero { min-height: clamp(720px,61.18vw,881px); padding-block: 0; }
   .hero-content { align-content: start; padding: min(10vw,144px) 0 40px; }
   .hero-label { font-size: clamp(32px,3.47vw,50px); margin-left: 19px; }
@@ -363,7 +356,6 @@ figure { margin: 0; }
   .contact-intro p { margin-top: 18px; }
   .contact-details h3 { text-align: center; }
   .contact-form { min-height: 520px; }
-  .contact-form textarea { height: 115px; }
   .education { max-width: 1248px; padding: 26px 33px 34px; margin: 0 auto 48px; }
   .education h2 { font-size: min(45px,4vw); margin-bottom: 6px; }
   .education-buttons { padding: 10px; }
@@ -374,11 +366,15 @@ figure { margin: 0; }
   .about-contact { margin: 45px auto 66px; min-height: 479px; padding-bottom: 70px; }
   .about-contact p { margin: 14px auto 80px; }
 }
+/* Giv plads til den drejede billedramme på tablet. */
+@media (min-width: 701px) and (max-width: 1099px) {
+  .home-about .container { grid-template-columns: 1fr minmax(0, 350px); padding-right: 20px; }
+}
 
 @media (min-width: 1100px) {
   .about-banner h1 { margin-bottom: 60px; }
   .about-profile { grid-template-columns: 1.28fr 1fr; gap: 0; padding: 101px 0 70px; }
-  .about-profile .polaroid { justify-self: start; margin-left: 18px; }
+  .about-profile .polaroid { justify-self: start; margin-left: 18px; max-width: calc(100% - 18px); }
   .about-profile h2 { font-size: min(4.86vw,70px); }
   .about-profile .profile-role { font: 400 min(2.78vw,40px)/1.5 "Playfair Display",serif; margin-top: -18px; }
   .about-profile .profile-copy { max-width: 628px; margin: auto; }
@@ -473,7 +469,7 @@ figure { margin: 0; }
     font-size: 17px;
   }
 
-  .section-nav { grid-template-columns: 1fr; text-align: center; min-height: 45px; font-size: 12px; padding: 0 20px; }
+  .section-nav { grid-template-columns: 1fr; text-align: center; min-height: 48px; font-size: 13px; padding: 0 20px; }
   .section-nav nav { display: none; }
   .project-card, .project-card.active { border-radius: 12px; }
   .project-card.previous { translate: calc(-100% - 20px); }
@@ -489,10 +485,11 @@ figure { margin: 0; }
   .contact-grid h3 { font-size: 22px; }
   .contact-details p { grid-template-columns: 25px 1fr; gap: 14px; padding: 12px 0; }
   .contact-details img { width: 25px; height: 25px; }
-  .contact-form { width: 100%; padding: 25px 20px; }
+  .contact-form { width: 100%; min-height: 428px; padding: 18px; font-size: 15px; }
 
   .about-banner h1 { font-size: 56px; }
-  .page-band, .project-page .page-band { min-height: 44px; font-size: 14px; }
+  .page-band { min-height: 44px; font-size: 14px; }
+  .project-page .page-band { font-size: 13px; }
   .about-profile { grid-template-columns: 1fr; }
   .about-profile .profile-role { font-size: min(18px, 5vw); }
   .about-profile .polaroid {
@@ -506,7 +503,7 @@ figure { margin: 0; }
   .education-grid { grid-template-columns: 1fr; gap: 14px; }
   .education-buttons { display: none; }
   .education-item[hidden] { display: block !important; }
-  .process-grid { grid-template-columns: 1fr; gap: 15px; margin: 24px 0; text-align: left; }
+  .process-grid { grid-template-columns: 1fr; gap: 16px; margin: 24px 0; text-align: left; }
   .about-contact { border: 0; box-shadow: none; padding: 20px 0; margin: 10px auto 40px; background: none; border-top: 1px solid var(--bordeaux); border-radius: 0; }
   .about-contact p { margin: 20px auto 25px; }
   .project-banner { min-height: 174px; }
@@ -514,7 +511,7 @@ figure { margin: 0; }
   .project-banner.craft img { height: 236px; object-fit: contain; }
   .horror .project-banner,.horror .project-banner img { min-height: 139px; height: 139px; }
   .project-intro { min-height: 0; }
-  .case-section,.case-section.tinted,.second-set .case-section.tinted,.case-section.single.tinted { padding: 28px 0 42px; min-height: 0; }
+  .case-section,.case-section.tinted,.second-set .case-section.tinted,.case-section.single.tinted { padding: 28px 0; min-height: 0; }
   .case-section .container,.case-section.reverse .container { grid-template-columns: 1fr; gap: 35px; }
   .case-section.reverse .case-copy,.case-section.reverse figure { grid-column: auto; grid-row: auto; }
   .case-copy h2,.learning h2 { font-size: 28px; margin-bottom: 12px; line-height: 1.45; }
@@ -537,7 +534,6 @@ figure { margin: 0; }
   .hero-description h2 { font-size: min(19px,5vw); line-height: 29px; margin: 4px 0 10px; }
   .hero-description p { min-height: 120px; }
 
-  .section-nav { min-height: 48px; font-size: 13px; }
   .projects { padding: 44px 20px 34px; display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; }
   .projects h2, .programs h2 { font-size: 29px; line-height: 44px; }
   .projects h2, .slide-description, .project-card, .project-card.active { grid-column: 1/-1; }
@@ -567,7 +563,6 @@ figure { margin: 0; }
   .contact-details h3 { margin-bottom: 6px; }
   .contact-intro { margin-bottom: 23px; }
   .contact-details p { padding-block: 13px; }
-  .contact-form { min-height: 428px; padding: 18px; font-size: 15px; }
   .contact-form input { height: 42px; }
   .contact-form textarea { height: 103px; margin-bottom: 31px; }
   .contact-form .button, .about-contact .button, .process .button, .project-page .button { font-size: 15px; min-height: 48px; }
@@ -586,7 +581,6 @@ figure { margin: 0; }
   .education-item h3 { font-size: 24px; margin: 4px 0; }
   .education-item strong { display: block; margin-bottom: 8px; }
   .process { padding: 35px 0 48px; }
-  .process-grid { margin: 24px 0; gap: 16px; }
   .process-grid li { padding: 16px; font-size: 15px; line-height: 23px; min-height: 207px; }
   .process-grid h3 { font-size: 24px; margin-bottom: 8px; padding-bottom: 6px; }
   .tools { padding: 43px 20px; }
@@ -598,7 +592,6 @@ figure { margin: 0; }
   .about-contact { margin: 32px auto 48px; padding: 40px 0 0; }
   .about-contact p { margin-bottom: 24px; }
   /* Projektsider */
-  .project-page .page-band { font-size: 13px; }
   .project-banner img { object-fit: contain; }
   .project-intro,.case-section,.learning { font-size: 15px; line-height: 23px; }
   .project-intro { padding: 36px 20px 75px; }
@@ -617,7 +610,6 @@ figure { margin: 0; }
   .project-intro p + p { margin-top: 23px; }
   .horror .project-intro { padding-bottom: 49px; font-size: 17px; line-height: 26px; }
   .horror .project-intro .button { margin-top: 34px; }
-  .case-section,.case-section.tinted,.second-set .case-section.tinted,.case-section.single.tinted { padding: 28px 0; }
   .case-copy h2,.learning h2 { line-height: 42px; margin-bottom: 14px; }
   .case-section.tinted h2 { max-width: 300px; }
   .case-section .container,.case-section.reverse .container { gap: 28px; }
