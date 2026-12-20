@@ -16,13 +16,21 @@ closeButton.addEventListener("click", function () {
   menuButton.focus();
 });
 document.addEventListener("keydown", function (event) {
-  if (event.key === "Escape") closeMenu();
+  if (event.key === "Escape" && menu.classList.contains("open")) {
+    closeMenu();
+    menuButton.focus();
+  }
+});
+document.addEventListener("click", function (event) {
+  if (!menu.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
 });
 menu.querySelectorAll("a").forEach(function (link) {
   link.addEventListener("click", closeMenu);
 });
 
 // Projektkarrusellen: én aktiv case, med forrige og næste som sidekort.
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const mobileLayout = window.matchMedia("(max-width: 700px)");
 const slider = document.querySelector(".project-slider");
 if (slider) {
   const projects = Array.from(slider.querySelectorAll(".project-card"));
@@ -55,7 +63,7 @@ if (slider) {
 
     description.textContent = projects[activeProject].dataset.description;
 
-    if (oldProject === activeProject || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (oldProject === activeProject || reducedMotion.matches) return;
 
     // Tilnærm Figmas Gentle-fjeder med et lille oversving.
     const timing = {
@@ -71,12 +79,12 @@ if (slider) {
 
       // Ved skift mellem første og sidste ligger desktopkortene på den modsatte side.
       const wrap = Math.abs(activeProject - oldProject) === projects.length - 1;
-      const reverse = wrap && window.matchMedia("(min-width: 701px)").matches;
+      const reverse = wrap && !mobileLayout.matches;
       const start = reverse && i === activeProject ? -distance : distance;
       const end = reverse && i === oldProject ? 2 * distance : 0;
 
       // Det tredje kort må ikke krydse midten, når rækken starter forfra.
-      if (i !== oldProject && i !== activeProject && Math.abs(distance) > slider.clientWidth / 2) {
+      if (i !== oldProject && i !== activeProject && (mobileLayout.matches || wrap)) {
         project.animate([{ opacity: 0 }, { opacity: 1 }], timing);
         return;
       }
@@ -104,18 +112,33 @@ if (slider) {
   showProject(activeProject);
 }
 
+// Lad den valgte visning glide ind uden at flytte knapperne.
+function slideIn(panel, direction, duration) {
+  if (reducedMotion.matches) return;
+  panel.animate([
+    { transform: "translateX(" + direction * 100 + "%)" },
+    { transform: "translateX(0)" }
+  ], { duration: duration, easing: "ease-out" });
+}
+
 // Uddannelsestidslinjen på desktop. På mobil vises alle kort via CSS.
 const educationButtons = document.querySelectorAll("[data-education]");
-const educationPanels = document.querySelectorAll("[data-education-panel]");
+const educationPanels = Array.from(document.querySelectorAll("[data-education-panel]"));
 educationButtons.forEach(function (button) {
   button.addEventListener("click", function () {
+    const previous = educationPanels.findIndex(panel => !panel.hidden);
     educationButtons.forEach(function (item) {
       const active = item === button;
       item.classList.toggle("active", active);
       item.setAttribute("aria-pressed", active);
     });
     educationPanels.forEach(function (panel) {
+      const wasHidden = panel.hidden;
       panel.hidden = panel.dataset.educationPanel !== button.dataset.education;
+      if (wasHidden && !panel.hidden) {
+        const direction = Number(panel.dataset.educationPanel) > previous ? 1 : -1;
+        slideIn(panel, direction, 360);
+      }
     });
   });
 });
@@ -124,20 +147,25 @@ educationButtons.forEach(function (button) {
 document.querySelectorAll(".device-viewer").forEach(function (viewer) {
   const buttons = viewer.querySelectorAll("[data-device]");
   const panels = viewer.querySelectorAll("[data-device-panel]");
-  function showDevice(device) {
+  function showDevice(device, animate) {
     buttons.forEach(function (button) {
       const active = button.dataset.device === device;
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", active);
     });
     panels.forEach(function (panel) {
+      const wasHidden = panel.hidden;
       panel.hidden = panel.dataset.devicePanel !== device;
+      if (animate && wasHidden && !panel.hidden) slideIn(panel, device === "mobile" ? 1 : -1, 300);
     });
   }
   buttons.forEach(function (button) {
-    button.addEventListener("click", function () { showDevice(button.dataset.device); });
+    button.addEventListener("click", function () { showDevice(button.dataset.device, true); });
   });
-  if (window.innerWidth <= 700) showDevice("mobile");
+  if (mobileLayout.matches) showDevice("mobile");
+  mobileLayout.addEventListener("change", function () {
+    showDevice(mobileLayout.matches ? "mobile" : "desktop");
+  });
 });
 
 // Afspil kun synlige videoer. Behold browserens knapper, hvis automatisk start blokeres.
