@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Jamie Ann Cabiles</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body class="home">
+<header class="site-header">
+  <button class="menu-toggle" type="button" aria-label="Åbn menu" aria-controls="main-nav" aria-expanded="false"><img src="assets/icons/menu.svg" alt=""></button>
+  <nav class="main-nav" id="main-nav" aria-label="Hovedmenu">
+    <button class="mobile-close" type="button" aria-label="Luk menu">×</button>
+    <a href="index.html">HJEM</a><a href="index.html#projects">PROJEKTER</a><a href="about.html">OM MIG</a><a href="index.html#contact">KONTAKT</a>
+  </nav>
+</header>
+<main>
+
+<!-- Introduktion -->
+<section class="hero" id="home">
+  <img src="assets/images/hero-portrait-render.png" alt="Portræt af Jamie Ann Cabiles" class="hero-portrait">
+  <div class="hero-content">
+    <h1 class="hero-name">JAMIE ANN<img src="assets/images/cabiles-lettering.png" alt="Cabiles" class="hero-signature"></h1>
+    <div class="hero-description">
+      <h2>PORTFOLIO</h2><p>Jeg læser til <strong>multimediedesigner</strong><br>Webdesign, grafik og video til SoMe</p>
+      <a class="button button-light" href="index.html#projects">SE MINE PROJEKTER <span aria-hidden="true">⌄</span></a>
+    </div>
+  </div>
+</section>
+<div class="section-nav"><span>JAMIE ANN CABILES</span><nav aria-label="Sektioner"><a href="#projects">PROJEKTER</a><a href="about.html">OM MIG</a><a href="#contact">KONTAKT</a></nav></div>
+
+<!-- Udvalgte projekter – pilene og prikkerne styres af JavaScript -->
+<section class="projects" id="projects">
+  <h2>Udvalgte projekter</h2>
+  <div class="project-slider">
+    <article class="project-card horror-card" data-title="HORROR DRIVE THRU" data-description="Horror Drive Thru er et website til et Halloween-event. Websitet er designet med fokus på tydelig navigation og tilgængelighed for brugere med rødblindhed (protanopi).">
+  <h3>HORROR DRIVE THRU</h3><a class="button button-light" href="horror-drive-thru.html">LÆS MERE</a>
+</article>
+    <button type="button" class="slide-arrow slide-prev" aria-label="Forrige projekt"><img src="assets/icons/arrow.png" alt=""></button>
+    <article class="project-card active second-set-card" data-title="SECOND SET" data-description="I min første temaopgave fandt jeg på Second Set, et event om genbrugstøj. Jeg omsatte idéen til en digital prototype i Figma med fokus på visuelt design og navigation.">
+  <h3>SECOND SET</h3><a class="button button-light" href="second-set.html">LÆS MERE</a>
+</article>
+    <button type="button" class="slide-arrow slide-next" aria-label="Næste projekt"><img src="assets/icons/arrow.png" alt=""></button>
+    <article class="project-card craftleaf-card" data-title="CRAFTLEAF" data-description="Jeg udviklede Craftleaf, en begynderguide til Minecraft. 
+Jeg designede sidens visuelle udtryk og navigation i Figma og omsatte designet til et responsivt website i HTML og CSS.">
+  <h3>CRAFTLEAF</h3><a class="button button-light" href="craftleaf.html">LÆS MERE</a>
+</article>
+  </div>
+  <p class="slide-description" aria-live="polite">I min første temaopgave fandt jeg på Second Set, et event om genbrugstøj. Jeg omsatte idéen til en digital prototype i Figma med fokus på visuelt design og navigation.</p>
+  <div class="dots"><button class="dot" type="button" aria-label="Horror Drive Thru"></button><button class="dot active" type="button" aria-label="Second Set" aria-current="true"></button><button class="dot" type="button" aria-label="Craftleaf"></button></div>
+</section>
+
+<section class="programs container">
+  <h2>Programmer jeg bruger</h2>
+  <div class="logo-window"><div class="logo-track"><img src="assets/images/figma.png" alt="Figma"><img src="assets/images/chatgpt.png" alt="ChatGPT"><img src="assets/images/phpstorm.png" alt="PhpStorm"><img src="assets/images/photoshop.png" alt="Adobe Photoshop"><img src="assets/images/final-cut.png" alt="Final Cut Pro"><div class="logo-repeat" aria-hidden="true"><img src="assets/images/figma.png" alt="Figma"><img src="assets/images/chatgpt.png" alt="ChatGPT"><img src="assets/images/phpstorm.png" alt="PhpStorm"><img src="assets/images/photoshop.png" alt="Adobe Photoshop"><img src="assets/images/final-cut.png" alt="Final Cut Pro"></div></div></div>
+</section>
+
+<section class="home-about">
+  <div class="container">
+    <div><h2>Om mig</h2><p>På multimediedesigneruddannelsen lærer jeg at udvikle digitale løsninger fra idé til færdigt produkt. Jeg arbejder med visuelt design, webudvikling og digitalt indhold og bruger research og brugertest til at tilpasse mine løsninger til dem, der skal bruge dem.</p><a class="button button-light" href="about.html">LÆS MERE</a></div>
+    <figure class="polaroid"><img src="assets/images/home-polaroid-render.png" alt="Portræt af Jamie Ann Cabiles"><img src="assets/images/paperclip.png" alt="" class="clip"></figure>
+  </div>
+</section>
+
+<!-- Kontaktformularen sender bevidst ingen data. -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="center contact-intro"><h2>Kom i kontakt med mig</h2><p>Skriv gerne, hvis I vil høre mere om mine projekter eller tale om en mulighed for praktik, studiejob eller samarbejde.</p></div>
+    <div class="contact-grid">
+      <div class="contact-details"><h3>Kontaktoplysninger</h3>
+        <p><img src="assets/icons/person.png" alt=""><span>Jamie Ann Cabiles</span></p><p><img src="assets/icons/email.png" alt=""><span>Jamieacabiles@gmail.com</span></p><p><img src="assets/icons/phone.png" alt=""><span>+45 52 17 05 77</span></p>
+      </div>
+      <form class="contact-form" aria-label="Kontaktformular – ikke aktiv">
+        <label for="name">Navn</label><input id="name" name="name" autocomplete="name">
+        <label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email">
+        <label for="message">Besked</label><textarea id="message" name="message"></textarea>
+        <button type="button" class="button" aria-disabled="true">SEND BESKED</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <nav class="footer-nav" aria-label="Footer"><a href="index.html">HJEM</a><a href="index.html#projects">PROJEKTER</a><a href="about.html">OM MIG</a><a href="index.html#contact">KONTAKT</a></nav>
+  <div class="footer-contact"><p><img src="assets/icons/email.png" alt=""><span>Jamieacabiles@gmail.com</span></p><p><img src="assets/icons/phone.png" alt=""><span>+45 52 17 05 77</span></p></div>
+</footer>
+</body>
+</html>
