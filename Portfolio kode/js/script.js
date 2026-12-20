@@ -33,7 +33,6 @@ if (slider) {
   function showProject(index) {
     activeProject = (index + projects.length) % projects.length;
     const previous = (activeProject + projects.length - 1) % projects.length;
-    const next = (activeProject + 1) % projects.length;
     projects.forEach(function (project, i) {
       project.classList.toggle("active", i === activeProject);
       project.querySelector("a").tabIndex = i === activeProject ? 0 : -1;
