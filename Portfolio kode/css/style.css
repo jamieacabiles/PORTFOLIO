@@ -31,7 +31,7 @@ figure { margin: 0; }
 /* Navigation og footer */
 .site-header { min-height: 65px; display: grid; place-items: center; position: relative; z-index: 3; }
 .main-nav, .footer-nav { display: grid; grid-auto-flow: column; align-items: center; gap: clamp(24px, 7vw, 115px); font-family: "Playfair Display",serif; font-weight: 900; font-size: 20px; }
-.main-nav a:hover,.footer-nav a:hover { color: var(--bordeaux); text-decoration: underline; }
+.main-nav a:hover, .footer-nav a:hover, .section-nav a:hover { text-decoration: underline solid var(--black) 1px; }
 .menu-toggle,.mobile-close { display: none; }
 .site-footer { border-top: 1px solid var(--bordeaux); min-height: 150px; padding: 30px var(--margin); display: grid; grid-template-columns: 2fr 1fr; gap: 35px; align-items: center; }
 .footer-nav { gap: 15px; }
@@ -49,7 +49,6 @@ figure { margin: 0; }
 .hero-description .button { margin-top: 24px; font-size: 20px; min-height: 50px; width: 302px; }
 .section-nav { background: var(--bordeaux); color: var(--dirty); display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 75px; padding: 0 var(--margin); font-family: "Playfair Display",serif; font-size: 20px; font-weight: bold; }
 .section-nav nav { display: grid; grid-auto-flow: column; text-align: center; border: 1px solid var(--dirty); border-radius: 22px; padding: 8px; }
-.section-nav a:hover { text-decoration: underline; }
 .projects { overflow-x: clip; padding: 120px 0 55px; text-align: center; }
 .project-slider { display: grid; grid-template-columns: 1fr 48px 1.4fr 48px 1fr; align-items: center; gap: 15px; margin: 30px 42px; }
 .project-card { background-size: cover; background-position: center; min-height: 224px; display: grid; place-items: center; color: var(--dirty); box-shadow: 0 6px 6px #0004; padding: 15px; }
@@ -327,7 +326,6 @@ figure { margin: 0; }
 @media (min-width: 701px) {
   .main-nav { gap: clamp(10px,4vw,60px); }
   .main-nav a { text-align: center; padding: 5px clamp(4px,2.1vw,30px); border-radius: 18px; }
-  .main-nav a:hover,.footer-nav a:hover { text-decoration: none; box-shadow: 0 3px 5px #0003; }
   .site-footer { grid-template-columns: 3fr 1fr; gap: 0; }
   .footer-nav { display: flex; justify-content: space-between; padding-inline: 3%; }
   .footer-contact { font-size: 15px; }
@@ -343,7 +341,6 @@ figure { margin: 0; }
   .hero-description .button { margin-top: 51px; }
   .hero-portrait { transform: translate(4.7%,-4%); }
   .section-nav { grid-template-columns: 1fr 2fr; }
-  .section-nav a:hover { background: black; border-radius: 20px; text-decoration: none; }
   .section-nav nav { max-width: 795px; grid-template-columns: 1fr 1fr 1fr; }
   .projects { padding: 121px 0 0; min-height: 936px; }
   .projects h2,.programs h2,.contact h2,.about-profile h2 { text-transform: uppercase; }
