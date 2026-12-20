@@ -3,14 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio | Jamie Ann Cabiles</title>
-  <meta name="description" content="Se Jamie Ann Cabiles’ projekter inden for webdesign, grafik og video, og læs om arbejdet som multimediedesignerstuderende på Zealand i Køge.">
-  <meta name="robots" content="index, follow">
-  <meta property="og:title" content="Portfolio | Jamie Ann Cabiles">
+  <title>Jamie Ann Cabiles | Portfolio i webdesign og UX/UI</title>
+  <meta name="description" content="Jeg er Jamie Ann Cabiles, multimediedesignstuderende med fokus på webdesign, UX/UI og visuel identitet. Se mine projekter, og kontakt mig om praktik eller studiejob.">
+  <link rel="canonical" href="https://jac002.dk/Portfolio/">
+  <meta property="og:title" content="Jamie Ann Cabiles | Portfolio i webdesign og UX/UI">
+  <meta property="og:description" content="Jeg er Jamie Ann Cabiles, multimediedesignstuderende med fokus på webdesign, UX/UI og visuel identitet. Se mine projekter, og kontakt mig om praktik eller studiejob.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/images/hero-portrait-render.png">
-  <meta property="og:description" content="Se Jamie Ann Cabiles’ projekter inden for webdesign, grafik og video, og læs om arbejdet som multimediedesignerstuderende på Zealand i Køge.">
+  <meta property="og:url" content="https://jac002.dk/Portfolio/">
+  <meta property="og:image" content="https://jac002.dk/Portfolio/assets/images/hero-portrait-render.png">
   <meta property="og:locale" content="da_DK">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Jamie Ann Cabiles | Portfolio i webdesign og UX/UI",
+  "url": "https://jac002.dk/Portfolio/",
+  "description": "Jeg er Jamie Ann Cabiles, multimediedesignstuderende med fokus på webdesign, UX/UI og visuel identitet. Se mine projekter, og kontakt mig om praktik eller studiejob.",
+  "inLanguage": "da",
+  "image": "https://jac002.dk/Portfolio/assets/images/hero-portrait-render.png",
+  "@id": "https://jac002.dk/Portfolio/#website",
+  "creator": {
+    "@type": "Person",
+    "@id": "https://jac002.dk/Portfolio/about.html#person",
+    "name": "Jamie Ann Cabiles",
+    "url": "https://jac002.dk/Portfolio/about.html",
+    "jobTitle": "Multimediedesignstuderende",
+    "knowsAbout": [
+      "Webdesign",
+      "UX/UI",
+      "Visuel identitet",
+      "Figma",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ]
+  }
+}
+  </script>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
@@ -27,7 +56,7 @@
 
 <!-- Introduktion -->
 <section class="hero" id="home">
-  <img src="assets/images/hero-portrait-render.png" alt="Portræt af Jamie Ann Cabiles" class="hero-portrait">
+  <img src="assets/images/hero-portrait-render.png" alt="Portræt af Jamie Ann Cabiles" class="hero-portrait" fetchpriority="high">
   <div class="hero-content">
     <p class="hero-label">PORTFOLIO</p>
     <h1 class="hero-name">JAMIE ANN <img src="assets/images/cabiles-lettering.png" alt="Cabiles" class="hero-signature"></h1>
@@ -45,16 +74,16 @@
   <h2>Udvalgte projekter</h2>
   <div class="project-slider">
     <article class="project-card horror-card" data-title="HORROR DRIVE THRU" data-description="Horror Drive Thru er et website til et Halloween-event. Websitet er designet med fokus på tydelig navigation og tilgængelighed for brugere med rødblindhed (protanopi).">
-  <h3>HORROR DRIVE THRU</h3><a class="button button-light" href="horror-drive-thru.html">LÆS MERE</a>
+  <h3>HORROR DRIVE THRU</h3><a class="button button-light" href="horror-drive-thru.html" aria-label="Læs mere om Horror Drive Thru">LÆS MERE</a>
 </article>
     <button type="button" class="slide-arrow slide-prev" aria-label="Forrige projekt"><img src="assets/icons/arrow.png" alt=""></button>
     <article class="project-card active second-set-card" data-title="SECOND SET" data-description="I min første temaopgave fandt jeg på Second Set, et event om genbrugstøj. Jeg omsatte idéen til en digital prototype i Figma med fokus på visuelt design og navigation.">
-  <h3>SECOND SET</h3><a class="button button-light" href="second-set.html">LÆS MERE</a>
+  <h3>SECOND SET</h3><a class="button button-light" href="second-set.html" aria-label="Læs mere om Second Set">LÆS MERE</a>
 </article>
     <button type="button" class="slide-arrow slide-next" aria-label="Næste projekt"><img src="assets/icons/arrow.png" alt=""></button>
     <article class="project-card craftleaf-card" data-title="CRAFTLEAF" data-description="Jeg udviklede Craftleaf, en begynderguide til Minecraft. 
 Jeg designede sidens visuelle udtryk og navigation i Figma og omsatte designet til et responsivt website i HTML og CSS.">
-  <h3>CRAFTLEAF</h3><a class="button button-light" href="craftleaf.html">LÆS MERE</a>
+  <h3>CRAFTLEAF</h3><a class="button button-light" href="craftleaf.html" aria-label="Læs mere om CraftLeaf">LÆS MERE</a>
 </article>
   </div>
   <p class="slide-description" aria-live="polite">I min første temaopgave fandt jeg på Second Set, et event om genbrugstøj. Jeg omsatte idéen til en digital prototype i Figma med fokus på visuelt design og navigation.</p>
@@ -84,8 +113,8 @@ Jeg designede sidens visuelle udtryk og navigation i Figma og omsatte designet t
 
 <section class="home-about">
   <div class="container">
-    <div><h2>Om mig</h2><p>Jeg har altid været interesseret i æstetik, interiør og arkitektur og har tidligere drømt om at arbejde med interiørdesign. Samtidig har jeg altid haft interesse for det digitale, hvilket førte mig til multimediedesign.<br>Her kan jeg kombinere min interesse for design med web, UX/UI og visuel identitet og skabe digitale løsninger, der både er æstetiske og brugervenlige.</p><a class="button button-light" href="about.html">LÆS MERE</a></div>
-    <figure class="polaroid"><img src="assets/images/home-polaroid-render.png" alt="Portræt af Jamie Ann Cabiles"><img src="assets/images/paperclip.png" alt="" class="clip"></figure>
+    <div><h2>Om mig</h2><p>Jeg har altid været interesseret i æstetik, interiør og arkitektur og har tidligere drømt om at arbejde med interiørdesign. Samtidig har jeg altid haft interesse for det digitale, hvilket førte mig til multimediedesign.<br>Her kan jeg kombinere min interesse for design med web, UX/UI og visuel identitet og skabe digitale løsninger, der både er æstetiske og brugervenlige.</p><a class="button button-light" href="about.html" aria-label="Læs mere om mig">LÆS MERE</a></div>
+    <figure class="polaroid"><img src="assets/images/home-polaroid-render.png" loading="lazy" alt="Jamie Ann Cabiles i en polaroidramme"><img loading="lazy" src="assets/images/paperclip.png" alt="" class="clip"></figure>
   </div>
 </section>
 
