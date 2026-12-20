@@ -26,7 +26,7 @@ figure { margin: 0; }
 .center { text-align: center; }
 .button { display: inline-grid; place-items: center; min-height: 60px; padding: 8px 30px; border: 1px solid var(--bordeaux); background: var(--bordeaux); color: var(--dirty); border-radius: 22px; font-family: "Playfair Display", serif; font-weight: 900; font-size: 30px; text-align: center; }
 .button:hover { background: var(--dirty); color: var(--bordeaux); }
-.button-light { background: var(--dirty); color: var(--black); border-color: var(--dirty); }
+.button-light { background: var(--dirty); color: var(--black); border-color: transparent; }
 .button-light:hover { background: var(--bordeaux); color: var(--dirty); }
 /* Navigation og footer */
 .site-header { min-height: 65px; display: grid; place-items: center; position: relative; z-index: 3; }
